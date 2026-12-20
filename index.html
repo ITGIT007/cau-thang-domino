@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="70b0f878da1a">
+<meta name="build" content="9e2ffbba8d5e">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#3a2a1e">
+<meta name="theme-color" content="#ffb74d">
 <title>Cầu Thang Đomino – Chuỗi Đổ Rung Chuông</title>
 <meta name="description" content="Game trí tuệ nhân – quả: đặt quân đomino thẳng, quân rẽ trái, rẽ phải, quân tách đôi vào chỗ trống để chuỗi đomino đổ tới rung chuông. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffca28; --c1:#4a3424; --c2:#2a1c12; --bd:#170f09; --pill:rgba(42,28,18,.82); }
+  :root { --a:#ffca28; --c1:#e65100; --c2:#bf360c; --bd:#4e1f00; --pill:rgba(191,54,12,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#3a2a1e; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#ffb74d; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -723,9 +723,9 @@ function token(c, x, y, r, kind, rot, glow) { c.save(); c.translate(x, y); stk(c
 function buildBg() {
   bgCv = mkCanvas(W * DPR, H * DPR); const g = bgCv.getContext('2d'); g.scale(DPR, DPR); const Rn = mulberry(5);
   // phòng chơi: sàn gỗ ấm, sọc ván to
-  const pw = Math.max(34, 44 * U); g.fillStyle = '#b07a4f'; g.fillRect(0, 0, W, H);
-  for (let y = 0, r = 0; y < H; y += pw, r++) { for (let x = -(r % 2) * 120; x < W; x += 240) { g.fillStyle = shadeHex('#c08a5c', Rn() * 0.12 - 0.06); g.fillRect(x, y, 238, pw - 2); } g.fillStyle = 'rgba(70,35,10,0.25)'; g.fillRect(0, y + pw - 2, W, 2); }
-  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.8); vg.addColorStop(0, 'rgba(255,240,210,0.10)'); vg.addColorStop(1, 'rgba(40,15,0,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  const pw = Math.max(34, 44 * U); g.fillStyle = '#f6c992'; g.fillRect(0, 0, W, H);
+  for (let y = 0, r = 0; y < H; y += pw, r++) { for (let x = -(r % 2) * 120; x < W; x += 240) { g.fillStyle = shadeHex('#ffd59e', Rn() * 0.12 - 0.06); g.fillRect(x, y, 238, pw - 2); } g.fillStyle = 'rgba(150,80,20,0.25)'; g.fillRect(0, y + pw - 2, W, 2); }
+  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.8); vg.addColorStop(0, 'rgba(255,240,210,0.10)'); vg.addColorStop(1, 'rgba(160,80,0,0.12)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   // thảm chơi kem viền chỉ khâu
   const pad = Math.max(8, 12 * U), bx = OX - pad, by = OY - pad, bw = lv.cols * S + pad * 2, bh = lv.rows * S + pad * 2, rr = Math.max(12, S * 0.35);
   g.fillStyle = INK; roundRect(g, bx, by + 7, bw, bh, rr); g.fill(); g.fillStyle = '#ffe9b8'; roundRect(g, bx, by, bw, bh, rr); g.fill(); g.lineWidth = 3.5; g.strokeStyle = INK; g.stroke();
@@ -793,7 +793,7 @@ const GAME = {
       if (run.t > maxT + run.step * 4) { run.done = true; endRun(); } }
   },
   draw(c, t) {
-    if (!lv) { c.fillStyle = '#3a2a1e'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
+    if (!lv) { c.fillStyle = '#ffb74d'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
     for (let y = 0; y < lv.rows; y++) for (let x = 0; x < lv.cols; x++) { const g = cell(x, y); if (g) drawCell(c, x, y, g, t); }
     if (run && run.done && !run.win) for (const s of run.stops) { const px = OX + (s.x + 0.5) * S, py = OY + (s.y + 0.5) * S; c.strokeStyle = '#ff5252'; c.lineWidth = 4; c.beginPath(); c.moveTo(px - S * 0.2, py - S * 0.2); c.lineTo(px + S * 0.2, py + S * 0.2); c.moveTo(px + S * 0.2, py - S * 0.2); c.lineTo(px - S * 0.2, py + S * 0.2); c.stroke(); }
     if (hintCell) { const px = OX + (hintCell.x + 0.5) * S, py = OY + (hintCell.y + 0.5) * S; c.strokeStyle = `rgba(255,82,82,${0.5 + Math.sin(t * 10) * 0.4})`; c.lineWidth = 3; c.beginPath(); c.arc(px, py, S * 0.48, 0, TAU); c.stroke(); }
